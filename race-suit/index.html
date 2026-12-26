@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Race suit directions</title>
-<meta name="claude:search" content="Design sheet for an original women's motorcycle race suit for the Reborn and Waifu bodies. Three directions drawn as front and back technical flats on a concrete-grey stage, with recolourable zones and preset colourways. Pick one, copy the pick, read the study notes and the build plan. Also: racing leathers concept, biker suit look book.">
+<html lang="en"><head><meta charset="utf-8"><title>Race suit prints</title>
+<meta name="claude:search" content="Design sheet for an original women's motorcycle race suit for the Reborn and Waifu bodies. One suit drawn as front and back flats on a concrete-grey stage, with five swappable prints (Bengal rosette, gears, flower, leopard, skulls), a print strength slider and recolourable zones. Also: racing leathers concept, biker suit look book.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -28,42 +28,46 @@ input[type=color]{width:48px;height:44px;padding:0;border:2px solid #17131c;back
 #copy{margin-top:16px;width:100%}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 40px}
 a{color:inherit}ol{padding-left:22px;margin:0}li{margin:0 0 10px;max-width:70ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}.tiles figure{margin:0;font-weight:600}.tiles svg{border-radius:4px;margin-bottom:6px}
 .plan{background:#2a1450;color:#fff}
 @media(max-width:760px){.show{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <section class="band stage"><div class="in">
 <h1>Race suit for Reborn and Waifu</h1>
-<p>Three directions that start from your photo's black, red and violet. None of them reuses its logo or panel layout. Pick one, recolour it, and say what feels off.</p>
+<p>One suit, five prints. The print sits only in the colour panels, so the waist, bust and inner legs stay plain on every version.</p>
 <div class="tabs" id="tabs"></div>
 <div class="show"><div class="flats"><figure><svg id="front" viewBox="0 0 440 860" role="img" aria-label="Front of the suit"></svg>Front</figure><figure><svg id="back" viewBox="0 0 440 860" role="img" aria-label="Back of the suit"></svg>Back</figure></div>
-<div><h3 id="name"></h3><p id="idea"></p><p id="risk"></p>
+<div><h3 id="name"></h3><p id="idea"></p><p id="risk"></p><label for="str" style="font-weight:600">Print strength</label><input type="range" id="str" min="15" max="90" style="width:100%;height:44px;accent-color:#17131c">
 <div class="zones" id="zones"></div><div class="pre" id="pre"></div>
 <button id="copy">Copy my pick</button></div></div>
 </div></section>
-<section class="band"><div class="in"><h2>What real women's suits do</h2><div class="cols">
-<div><h3>Colour shapes the body</h3><p>Dark centre and inner thigh, bright on the outside. The <a href="https://revitsport.com/en-us/products/en-race-leathers-xena-4-ladies-white-neon-red">REV'IT Xena 4</a> flips it, with a pale centre and a thin red line drawing the waist. Swallow and Rosette keep the waist dark. Crosswind runs its band through it.</p></div>
+<section class="band"><div class="in"><h2>The prints up close</h2><div class="tiles" id="tiles"></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>What real women's suits do</h2><div class="cols">
+<div><h3>Colour shapes the body</h3><p>Dark centre and inner thigh, bright on the outside. The <a href="https://revitsport.com/en-us/products/en-race-leathers-xena-4-ladies-white-neon-red">REV'IT Xena 4</a> flips it, with a pale centre and a thin red line drawing the waist. This suit keeps the waist dark.</p></div>
 <div><h3>Ribbed stretch at the joints</h3><p>The <a href="https://www.vansonleathers.com/content/123-vl94-mark4-ladies-velocity-custom-one-piece-leather-motorcycle-racing-suit-single-zipper">Vanson VL94</a> puts expander panels above the knees, at the shoulders and up the back. Without them it reads as a catsuit.</p></div>
 <div><h3>Perforation stops before the seam</h3><p><a href="https://www.spidi.com/us_en/track-lady-perforated-pro-leather-suit-y157">Spidi</a> keeps the holes away from the stitching so it won't tear. Leaving that plain margin is what makes a texture look real.</p></div>
 <div><h3>One loud place</h3><p><a href="https://www.dainese.com/us/en/motorbike/women/leather-suits/">Dainese</a> keeps most of the suit quiet and puts the noise on the chest, the sleeve and one knee band.</p></div>
 <div><h3>Second Life has a gap</h3><p>Logged out, a search for "biker racing suit reborn" showed one item: a <a href="https://marketplace.secondlife.com/s/Full-Perm-Female-Red-and-Black-Racing-Suit-Outfit-Helmet-and-Shoes-for-Maitreya-53-LaraX-Ebody-Reborn-Legacy/17794192">loose car-racing overall</a> at L$700, with no Waifu fit in its title. Moderate and Adult listings were hidden, so there may be more.</p></div>
 <div><h3>Not studied yet</h3><p>How these suits crease when seated on a bike, and the backs up close. Both matter before texturing.</p></div>
 </div></div></section>
-<section class="band plan"><div class="in"><h2>How it gets built, once you pick</h2><ol>
+<section class="band plan"><div class="in"><h2>How it gets built</h2><ol>
 <li><b>Shape on Reborn.</b> One suit mesh, with shoulder caps, knee sliders and back hump as real raised parts. Stitching, holes and ribs are painted into the textures.</li>
-<li><b>Waifu fit from the same mesh.</b> Your bust-fit tool reshapes the chest. Rosette leaves the bust plain, so it is the safest. Crosswind and Swallow cross it, so I'd test how the artwork stretches first.</li>
-<li><b>Four colour zones,</b> the same four as above, so one HUD drives both bodies.</li>
+<li><b>Waifu fit from the same mesh.</b> Your bust-fit tool reshapes the chest. The bust is plain leather, so there is no artwork there to stretch.</li>
+<li><b>Four colour zones and five prints,</b> as above. One HUD drives both bodies, and new prints can be added later without a new mesh.</li>
 <li><b>Distance versions,</b> then a free fit check in Aurora: standing, walking, seated on a bike.</li>
 <li><b>Upload quote for your OK.</b> No L$ spent before that.</li></ol>
 <p>First thing you'd see: the bare shape on Reborn, no paint, next to this sheet.</p>
 <p>Suggested finish line: both fits worn in world with the HUD working, and one friend has unpacked and worn it without help. Gloves, boots and helmet wait.</p></div></section>
-<script>{
+<script src="prints.js"></script><script>{
 const $=i=>document.getElementById(i);
 const Z=[['base','Leather'],['main','Main colour'],['acc','Accent'],['hard','Armour']];
 const P=[['Ember','#1b191e','#f0361f','#6a35c9','#2b2930'],['Teal heat','#17191c','#10a5a0','#ff6a3c','#2a2d31'],['Bone','#1d1b1d','#ece6dc','#d4213d','#37343a'],['Fiesta','#1b171d','#ff3d94','#18b7b0','#2e2932'],['Blackout','#17161a','#34323a','#8b1e2d','#0e0d10']];
-const D=[['Crosswind','One band of colour crosses the body from her left shoulder to her right hip, then runs down that leg. The other leg stays quiet.','Boldest from across a room. The band has to meet itself at the side seams, so it is the fussiest to line up.'],
-['Swallow','Leather blades fan from the zip over the shoulders and down the thighs like a folded wing. On the back they end in a forked tail.','The most yours: it could sit beside the swallow hat. Real raised blade edges cost triangles, so they would mostly be painted.'],
-['Rosette','Bengal rosettes sit tone on tone in the colour panels, with three claw slashes at one hip and the opposite shoulder.','Closest to a real race suit, and simplest to build. The rosettes must stay subtle or it turns into animal print.']];
-let d=1,c=P[0].slice(1);
+const D=[['rosette','Bengal rosette','Big two-tone rosettes, like a Bengal\'s flank.','Goes with the claw slashes best.'],
+['gears','Gears','Cogs of mixed sizes packed like a gearbox.','The most mechanical, so it suits the bike crowd.'],
+['flower','Flower','Five-petal blossoms with loose leaves between them.','Softens the suit. Try it in Fiesta.'],
+['leopard','Leopard','Smaller, tighter and busier than the Bengal.','Turn the strength down if it starts to shout.'],
+['skulls','Skulls','Plain skulls at slight tilts, with small sparks between.','Reads best at low strength, so you find them up close.']];
+const d=2;let pr=0,st=55,c=P[0].slice(1);
 const body='M0 58 L30 60 L36 80 C56 90 80 94 98 106 C94 134 82 160 77 184 C86 202 85 224 77 244 C67 266 55 280 54 302 C55 332 90 356 101 400 C109 446 102 496 93 540 C86 578 76 602 72 632 C72 656 83 690 79 722 C73 770 57 806 53 850 L25 850 C25 808 16 780 14 732 C12 694 18 672 18 642 C18 592 9 494 5 432 L0 424Z';
 const arm='M88 100 C112 104 126 126 130 160 C135 200 144 235 154 276 C164 318 178 362 190 410 L161 420 C147 382 126 344 114 294 C102 250 92 212 76 186 C82 158 88 128 88 100Z';
 const both=s=>s+`<g transform="scale(-1 1)">${s}</g>`;
@@ -89,7 +93,7 @@ function draw(id,back){
  if(quiet)half+=pan(shin,A);
  if(d==2)half+=f(outer,`url(#r${u})`)+f(shin,`url(#r${u})`);
  if(!back)half+=f('M10 130 C40 126 62 150 62 190 C60 230 40 260 32 300 L10 330Z',`url(#d${u})`);
- half+=f('M62 400 C96 410 96 480 84 540 L62 560 C68 500 74 440 62 400Z',`url(#d${u})`);
+ 
  half+=f('M16 586 L84 586 L76 624 L18 624Z','#141317')+ribs(16,86,590,7,5.4,5);
  bod=both(half);
  if(quiet){ // sash: her left shoulder is viewer right in front, viewer left at back
@@ -119,20 +123,20 @@ function draw(id,back){
   +(back?'<path d="M4 436 C40 452 70 446 92 424" stroke="#000" stroke-opacity=".45" stroke-width="12" fill="none"/><ellipse cx="46" cy="396" rx="24" ry="26" fill="#fff" opacity=".13"/><ellipse cx="46" cy="160" rx="18" ry="34" fill="#fff" opacity=".12"/>':'<path d="M8 236 C34 254 62 246 78 224" stroke="#000" stroke-opacity=".42" stroke-width="12" fill="none"/><ellipse cx="40" cy="176" rx="30" ry="36" fill="#fff" opacity=".1"/>')
   +'<path d="M58 420 C66 480 58 540 54 580" stroke="#fff" stroke-opacity=".2" stroke-width="16" fill="none"/><path d="M48 716 C52 760 44 800 40 840" stroke="#fff" stroke-opacity=".17" stroke-width="10" fill="none"/>')+'</g></g>';
  const ash=`<g clip-path="url(#a${u})"><g filter="url(#b${u})"><path d="M76 186 C94 214 104 250 116 294 C128 344 148 382 164 424" stroke="#000" stroke-opacity=".7" stroke-width="20" fill="none"/><path d="M116 140 C126 200 140 260 176 390" stroke="#fff" stroke-opacity=".22" stroke-width="9" fill="none"/></g></g>`;
- const spot=(x,y,a,k)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path d="M-9 -3 C-9 -10 -1 -12 4 -9 C2 -6 -4 -7 -5 -2Z M7 -7 C12 -4 11 4 7 7 C5 5 8 -1 5 -5Z M3 10 C-3 12 -10 8 -10 2 C-6 2 -4 7 2 7Z" fill="#000" opacity=".5"/><path d="M-4 -3 C0 -6 5 -2 4 2 C2 6 -4 5 -4 -3Z" fill="#000" opacity=".2"/></g>`;
- const ros=spot(12,12,10,.95)+spot(36,30,80,.8)+spot(13,42,200,.85)+spot(37,54,300,.95)+'<path d="M29 8q4-3 7 0q-2 4-7 0M24 58q-4 2-6-1q3-3 6 1" fill="#000" opacity=".45"/>';
- $(id).innerHTML=`<defs><clipPath id="c${u}"><path d="${body}"/><path d="${body}" transform="scale(-1 1)"/></clipPath><clipPath id="a${u}"><path d="${arm}"/></clipPath><filter id="b${u}" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="7"/></filter><pattern id="d${u}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".95" fill="#000" opacity=".6"/><circle cx="4.5" cy="4.5" r=".95" fill="#000" opacity=".6"/></pattern><pattern id="r${u}" width="50" height="68" patternUnits="userSpaceOnUse">${ros}</pattern><linearGradient id="g${u}"><stop offset=".25" stop-color="${M}"/><stop offset="1" stop-color="${A}"/></linearGradient></defs>
+ $(id).innerHTML=`<defs><clipPath id="c${u}"><path d="${body}"/><path d="${body}" transform="scale(-1 1)"/></clipPath><clipPath id="a${u}"><path d="${arm}"/></clipPath><filter id="b${u}" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="7"/></filter><pattern id="d${u}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".95" fill="#000" opacity=".6"/><circle cx="4.5" cy="4.5" r=".95" fill="#000" opacity=".6"/></pattern><pattern id="r${u}" width="${PRINTS.size}" height="${PRINTS.size}" patternUnits="userSpaceOnUse" patternTransform="translate(6 10) scale(.4)"><g opacity="${st/100}">${PRINTS.art[D[pr][0]]}</g></pattern><linearGradient id="g${u}"><stop offset=".25" stop-color="${M}"/><stop offset="1" stop-color="${A}"/></linearGradient></defs>
  <ellipse cx="220" cy="838" rx="130" ry="13" fill="#000" opacity=".2"/><g transform="translate(220 -18)">${both(`<g clip-path="url(#a${u})">${arms}</g>${ash}<path d="${arm}" fill="none" stroke="#000" stroke-width="1.6"/>`)}<g clip-path="url(#c${u})">${bod}${top}${both(hw)}</g>${sh}${both(cap+col)}<path d="${body}" fill="none" stroke="#000" stroke-width="1.6"/><path d="${body}" transform="scale(-1 1)" fill="none" stroke="#000" stroke-width="1.6"/></g>`;
 }
-function all(){draw('front',0);draw('back',1);$('name').textContent=D[d][0];$('idea').textContent=D[d][1];$('risk').textContent=D[d][2];
- document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i==d));Z.forEach((z,i)=>$('z-'+z[0]).value=c[i]);
- try{localStorage.setItem('suit',JSON.stringify([d,c]))}catch(e){}}
-$('tabs').innerHTML=D.map((x,i)=>`<button id="t${i}">${x[0]}</button>`).join('');
+function all(){draw('front',0);draw('back',1);$('name').textContent=D[pr][1];$('idea').textContent=D[pr][2];$('risk').textContent=D[pr][3];$('str').value=st;
+ $('tiles').innerHTML=D.map(x=>`<figure><svg viewBox="0 0 360 360" role="img" aria-label="${x[1]} print"><defs><pattern id="t-${x[0]}" width="240" height="240" patternUnits="userSpaceOnUse"><g opacity="${st/100}">${PRINTS.art[x[0]]}</g></pattern></defs><rect width="360" height="360" fill="${c[1]}"/><rect width="360" height="360" fill="url(#t-${x[0]})"/></svg>${x[1]}</figure>`).join('');
+ document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i==pr));Z.forEach((z,i)=>$('z-'+z[0]).value=c[i]);
+ try{localStorage.setItem('suit2',JSON.stringify([pr,st,c]))}catch(e){}}
+$('tabs').innerHTML=D.map((x,i)=>`<button id="t${i}">${x[1]}</button>`).join('');
 $('zones').innerHTML=Z.map(z=>`<label><input type="color" id="z-${z[0]}">${z[1]}</label>`).join('');
 $('pre').innerHTML=P.map((p,i)=>`<button id="p${i}"><span>${p.slice(1,4).map(k=>`<i style="background:${k}"></i>`).join('')}</span>${p[0]}</button>`).join('');
-D.forEach((_,i)=>$('t'+i).onclick=()=>{d=i;all()});P.forEach((p,i)=>$('p'+i).onclick=()=>{c=p.slice(1);all()});
+D.forEach((_,i)=>$('t'+i).onclick=()=>{pr=i;all()});P.forEach((p,i)=>$('p'+i).onclick=()=>{c=p.slice(1);all()});
 Z.forEach((z,i)=>$('z-'+z[0]).oninput=e=>{c[i]=e.target.value;all()});
-$('copy').onclick=async()=>{const t=`Race suit pick: ${D[d][0]}. `+Z.map((z,i)=>`${z[1]} ${c[i]}`).join(', ')+'. What feels off: ';try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied. Paste it in the chat'}catch(e){$('copy').textContent=t}setTimeout(()=>$('copy').textContent='Copy my pick',4000)};
-try{const s=JSON.parse(localStorage.getItem('suit'));if(s&&D[s[0]]&&s[1].length==4&&s[1].every(k=>/^#[0-9a-f]{6}$/i.test(k)))[d,c]=s}catch(e){}
+$('str').oninput=e=>{st=+e.target.value;all()};
+$('copy').onclick=async()=>{const t=`Race suit pick: ${D[pr][1]}, strength ${st}. `+Z.map((z,i)=>`${z[1]} ${c[i]}`).join(', ')+'. What feels off: ';try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied. Paste it in the chat'}catch(e){$('copy').textContent=t}setTimeout(()=>$('copy').textContent='Copy my pick',4000)};
+try{const s=JSON.parse(localStorage.getItem('suit2'));if(s&&D[s[0]]&&s[1]>=15&&s[1]<=90&&s[2].length==4&&s[2].every(k=>/^#[0-9a-f]{6}$/i.test(k)))[pr,st,c]=s}catch(e){}
 all();
 }</script></body></html>
