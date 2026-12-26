@@ -37,7 +37,7 @@ a{color:inherit}ol{padding-left:22px;margin:0}li{margin:0 0 10px;max-width:70ch}
 <p>One suit, five prints. The print sits only in the colour panels, so the waist, bust and inner legs stay plain on every version.</p>
 <div class="tabs" id="tabs"></div>
 <div class="show"><div class="flats"><figure><svg id="front" viewBox="0 0 440 860" role="img" aria-label="Front of the suit"></svg>Front</figure><figure><svg id="back" viewBox="0 0 440 860" role="img" aria-label="Back of the suit"></svg>Back</figure></div>
-<div><h3 id="name"></h3><p id="idea"></p><p id="risk"></p><label for="str" style="font-weight:600">Print strength</label><input type="range" id="str" min="15" max="90" style="width:100%;height:44px;accent-color:#17131c">
+<div><h3 id="name"></h3><p id="idea"></p><p id="risk"></p><label for="str" style="font-weight:600">Print strength</label><input type="range" id="str" min="15" max="100" style="width:100%;height:44px;accent-color:#17131c">
 <div class="zones" id="zones"></div><div class="pre" id="pre"></div>
 <button id="copy">Copy my pick</button></div></div>
 </div></section>
@@ -58,16 +58,18 @@ a{color:inherit}ol{padding-left:22px;margin:0}li{margin:0 0 10px;max-width:70ch}
 <li><b>Upload quote for your OK.</b> No L$ spent before that.</li></ol>
 <p>First thing you'd see: the bare shape on Reborn, no paint, next to this sheet.</p>
 <p>Suggested finish line: both fits worn in world with the HUD working, and one friend has unpacked and worn it without help. Gloves, boots and helmet wait.</p></div></section>
-<script src="prints.js"></script><script>{
+<script src="prints.js"></script><script src="cats.js"></script><script>{
 const $=i=>document.getElementById(i);
 const Z=[['base','Leather'],['main','Main colour'],['acc','Accent'],['hard','Armour']];
-const P=[['Ember','#1b191e','#f0361f','#6a35c9','#2b2930'],['Teal heat','#17191c','#10a5a0','#ff6a3c','#2a2d31'],['Bone','#1d1b1d','#ece6dc','#d4213d','#37343a'],['Fiesta','#1b171d','#ff3d94','#18b7b0','#2e2932'],['Blackout','#17161a','#34323a','#8b1e2d','#0e0d10']];
-const D=[['rosette','Bengal rosette','Big two-tone rosettes, like a Bengal\'s flank.','Comes with the claw slashes.',1],
+const P=[['Tattoo','#17161a','#ff6a4d','#14bfc4','#2a2830'],['Ember','#1b191e','#f0361f','#6a35c9','#2b2930'],['Teal heat','#17191c','#10a5a0','#ff6a3c','#2a2d31'],['Bone','#1d1b1d','#ece6dc','#d4213d','#37343a'],['Fiesta','#1b171d','#ff3d94','#18b7b0','#2e2932'],['Blackout','#17161a','#34323a','#8b1e2d','#0e0d10']];
+const D=[['rosette','Bengal rosette','Your own rosette tattoo pattern. The hearts take the accent colour.','Comes with the claw slashes.',1],
 ['gears','Gears','Cogs of mixed sizes packed like a gearbox.','The most mechanical, so it suits the bike crowd.'],
 ['flower','Flower','Five-petal blossoms with loose leaves between them.','Softens the suit. Try it in Fiesta.'],
-['leopard','Leopard','Smaller, tighter and busier than the Bengal.','Comes with the claw slashes. Turn the strength down if it starts to shout.',1],
+['leopard','Leopard','Real spots lifted from your shoulder tattoo and repacked to repeat.','Comes with the claw slashes.',1],
 ['skulls','Skulls','Plain skulls at slight tilts, with small sparks between.','Reads best at low strength, so you find them up close.']];
-const d=2;let pr=0,st=55,c=P[0].slice(1);
+const d=2;let pr=0,S=[100,55,55,100,45],c=P[1].slice(1);
+const K={rosette:.72,leopard:.62};
+const art=k=>typeof CATS!='undefined'&&CATS[k]?`<g fill-rule="evenodd"><path d="${CATS[k].h}" fill="${c[2]}"/><path d="${CATS[k].c}" fill="${c[1]}"/><path d="${CATS[k].b}" fill="#0f0f11"/></g>`:PRINTS.art[k];
 const body='M0 58 L30 60 L36 80 C56 90 80 94 98 106 C94 134 82 160 77 184 C86 202 85 224 77 244 C67 266 55 280 54 302 C55 332 90 356 101 400 C109 446 102 496 93 540 C86 578 76 602 72 632 C72 656 83 690 79 722 C73 770 57 806 53 850 L25 850 C25 808 16 780 14 732 C12 694 18 672 18 642 C18 592 9 494 5 432 L0 424Z';
 const arm='M88 100 C112 104 126 126 130 160 C135 200 144 235 154 276 C164 318 178 362 190 410 L161 420 C147 382 126 344 114 294 C102 250 92 212 76 186 C82 158 88 128 88 100Z';
 const both=s=>s+`<g transform="scale(-1 1)">${s}</g>`;
@@ -123,20 +125,20 @@ function draw(id,back){
   +(back?'<path d="M4 436 C40 452 70 446 92 424" stroke="#000" stroke-opacity=".45" stroke-width="12" fill="none"/><ellipse cx="46" cy="396" rx="24" ry="26" fill="#fff" opacity=".13"/><ellipse cx="46" cy="160" rx="18" ry="34" fill="#fff" opacity=".12"/>':'<path d="M8 236 C34 254 62 246 78 224" stroke="#000" stroke-opacity=".42" stroke-width="12" fill="none"/><ellipse cx="40" cy="176" rx="30" ry="36" fill="#fff" opacity=".1"/>')
   +'<path d="M58 420 C66 480 58 540 54 580" stroke="#fff" stroke-opacity=".2" stroke-width="16" fill="none"/><path d="M48 716 C52 760 44 800 40 840" stroke="#fff" stroke-opacity=".17" stroke-width="10" fill="none"/>')+'</g></g>';
  const ash=`<g clip-path="url(#a${u})"><g filter="url(#b${u})"><path d="M76 186 C94 214 104 250 116 294 C128 344 148 382 164 424" stroke="#000" stroke-opacity=".7" stroke-width="20" fill="none"/><path d="M116 140 C126 200 140 260 176 390" stroke="#fff" stroke-opacity=".22" stroke-width="9" fill="none"/></g></g>`;
- $(id).innerHTML=`<defs><clipPath id="c${u}"><path d="${body}"/><path d="${body}" transform="scale(-1 1)"/></clipPath><clipPath id="a${u}"><path d="${arm}"/></clipPath><filter id="b${u}" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="7"/></filter><pattern id="d${u}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".95" fill="#000" opacity=".6"/><circle cx="4.5" cy="4.5" r=".95" fill="#000" opacity=".6"/></pattern><pattern id="r${u}" width="${PRINTS.size}" height="${PRINTS.size}" patternUnits="userSpaceOnUse" patternTransform="translate(6 10) scale(.4)"><g opacity="${st/100}">${PRINTS.art[D[pr][0]]}</g></pattern><linearGradient id="g${u}"><stop offset=".25" stop-color="${M}"/><stop offset="1" stop-color="${A}"/></linearGradient></defs>
+ $(id).innerHTML=`<defs><clipPath id="c${u}"><path d="${body}"/><path d="${body}" transform="scale(-1 1)"/></clipPath><clipPath id="a${u}"><path d="${arm}"/></clipPath><filter id="b${u}" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="7"/></filter><pattern id="d${u}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".95" fill="#000" opacity=".6"/><circle cx="4.5" cy="4.5" r=".95" fill="#000" opacity=".6"/></pattern><pattern id="r${u}" width="${PRINTS.size}" height="${PRINTS.size}" patternUnits="userSpaceOnUse" patternTransform="translate(6 10) scale(${K[D[pr][0]]||.4})"><g opacity="${S[pr]/100}">${art(D[pr][0])}</g></pattern><linearGradient id="g${u}"><stop offset=".25" stop-color="${M}"/><stop offset="1" stop-color="${A}"/></linearGradient></defs>
  <ellipse cx="220" cy="838" rx="130" ry="13" fill="#000" opacity=".2"/><g transform="translate(220 -18)">${both(`<g clip-path="url(#a${u})">${arms}</g>${ash}<path d="${arm}" fill="none" stroke="#000" stroke-width="1.6"/>`)}<g clip-path="url(#c${u})">${bod}${top}${both(hw)}</g>${sh}${both(cap+col)}<path d="${body}" fill="none" stroke="#000" stroke-width="1.6"/><path d="${body}" transform="scale(-1 1)" fill="none" stroke="#000" stroke-width="1.6"/></g>`;
 }
-function all(){draw('front',0);draw('back',1);$('name').textContent=D[pr][1];$('idea').textContent=D[pr][2];$('risk').textContent=D[pr][3];$('str').value=st;
- $('tiles').innerHTML=D.map(x=>`<figure><svg viewBox="0 0 360 360" role="img" aria-label="${x[1]} print"><defs><pattern id="t-${x[0]}" width="240" height="240" patternUnits="userSpaceOnUse"><g opacity="${st/100}">${PRINTS.art[x[0]]}</g></pattern></defs><rect width="360" height="360" fill="${c[1]}"/><rect width="360" height="360" fill="url(#t-${x[0]})"/></svg>${x[1]}</figure>`).join('');
+function all(){draw('front',0);draw('back',1);$('name').textContent=D[pr][1];$('idea').textContent=D[pr][2];$('risk').textContent=D[pr][3];$('str').value=S[pr];
+ $('tiles').innerHTML=D.map((x,i)=>`<figure><svg viewBox="0 0 360 360" role="img" aria-label="${x[1]} print"><defs><pattern id="t-${x[0]}" width="240" height="240" patternUnits="userSpaceOnUse"><g opacity="${S[i]/100}">${art(x[0])}</g></pattern></defs><rect width="360" height="360" fill="${c[1]}"/><rect width="360" height="360" fill="url(#t-${x[0]})"/></svg>${x[1]}</figure>`).join('');
  document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',i==pr));Z.forEach((z,i)=>$('z-'+z[0]).value=c[i]);
- try{localStorage.setItem('suit2',JSON.stringify([pr,st,c]))}catch(e){}}
+ try{localStorage.setItem('suit3',JSON.stringify([pr,S,c]))}catch(e){}}
 $('tabs').innerHTML=D.map((x,i)=>`<button id="t${i}">${x[1]}</button>`).join('');
 $('zones').innerHTML=Z.map(z=>`<label><input type="color" id="z-${z[0]}">${z[1]}</label>`).join('');
 $('pre').innerHTML=P.map((p,i)=>`<button id="p${i}"><span>${p.slice(1,4).map(k=>`<i style="background:${k}"></i>`).join('')}</span>${p[0]}</button>`).join('');
 D.forEach((_,i)=>$('t'+i).onclick=()=>{pr=i;all()});P.forEach((p,i)=>$('p'+i).onclick=()=>{c=p.slice(1);all()});
 Z.forEach((z,i)=>$('z-'+z[0]).oninput=e=>{c[i]=e.target.value;all()});
-$('str').oninput=e=>{st=+e.target.value;all()};
-$('copy').onclick=async()=>{const t=`Race suit pick: ${D[pr][1]}, strength ${st}. `+Z.map((z,i)=>`${z[1]} ${c[i]}`).join(', ')+'. What feels off: ';try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied. Paste it in the chat'}catch(e){$('copy').textContent=t}setTimeout(()=>$('copy').textContent='Copy my pick',4000)};
-try{const s=JSON.parse(localStorage.getItem('suit2'));if(s&&D[s[0]]&&s[1]>=15&&s[1]<=90&&s[2].length==4&&s[2].every(k=>/^#[0-9a-f]{6}$/i.test(k)))[pr,st,c]=s}catch(e){}
+$('str').oninput=e=>{S[pr]=+e.target.value;all()};
+$('copy').onclick=async()=>{const t=`Race suit pick: ${D[pr][1]}, strength ${S[pr]}. `+Z.map((z,i)=>`${z[1]} ${c[i]}`).join(', ')+'. What feels off: ';try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied. Paste it in the chat'}catch(e){$('copy').textContent=t}setTimeout(()=>$('copy').textContent='Copy my pick',4000)};
+try{const s=JSON.parse(localStorage.getItem('suit3'));if(s&&D[s[0]]&&s[1].length==5&&s[1].every(v=>v>=15&&v<=100)&&s[2].length==4&&s[2].every(k=>/^#[0-9a-f]{6}$/i.test(k)))[pr,S,c]=s}catch(e){}
 all();
 }</script></body></html>
