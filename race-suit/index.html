@@ -62,10 +62,10 @@ a{color:inherit}ol{padding-left:22px;margin:0}li{margin:0 0 10px;max-width:70ch}
 const $=i=>document.getElementById(i);
 const Z=[['base','Leather'],['main','Main colour'],['acc','Accent'],['hard','Armour']];
 const P=[['Ember','#1b191e','#f0361f','#6a35c9','#2b2930'],['Teal heat','#17191c','#10a5a0','#ff6a3c','#2a2d31'],['Bone','#1d1b1d','#ece6dc','#d4213d','#37343a'],['Fiesta','#1b171d','#ff3d94','#18b7b0','#2e2932'],['Blackout','#17161a','#34323a','#8b1e2d','#0e0d10']];
-const D=[['rosette','Bengal rosette','Big two-tone rosettes, like a Bengal\'s flank.','Goes with the claw slashes best.'],
+const D=[['rosette','Bengal rosette','Big two-tone rosettes, like a Bengal\'s flank.','Comes with the claw slashes.',1],
 ['gears','Gears','Cogs of mixed sizes packed like a gearbox.','The most mechanical, so it suits the bike crowd.'],
 ['flower','Flower','Five-petal blossoms with loose leaves between them.','Softens the suit. Try it in Fiesta.'],
-['leopard','Leopard','Smaller, tighter and busier than the Bengal.','Turn the strength down if it starts to shout.'],
+['leopard','Leopard','Smaller, tighter and busier than the Bengal.','Comes with the claw slashes. Turn the strength down if it starts to shout.',1],
 ['skulls','Skulls','Plain skulls at slight tilts, with small sparks between.','Reads best at low strength, so you find them up close.']];
 const d=2;let pr=0,st=55,c=P[0].slice(1);
 const body='M0 58 L30 60 L36 80 C56 90 80 94 98 106 C94 134 82 160 77 184 C86 202 85 224 77 244 C67 266 55 280 54 302 C55 332 90 356 101 400 C109 446 102 496 93 540 C86 578 76 602 72 632 C72 656 83 690 79 722 C73 770 57 806 53 850 L25 850 C25 808 16 780 14 732 C12 694 18 672 18 642 C18 592 9 494 5 432 L0 424Z';
@@ -109,7 +109,7 @@ function draw(id,back){
   bod+=both(w);
   let e='';for(let i=0;i<4;i++)e+=blade(106+i*9,250-i*36,70,92,24,i%2?`url(#g${u})`:M);arms+=e;
  }
- if(d==2){const s=back?-1:1;bod+=`<g transform="scale(${s} 1)">`+[0,1,2].map(i=>slash(-104+i*7,372+i*22,24,72)).join('')+[0,1,2].map(i=>slash(50+i*4,104+i*17,30,46)).join('')+'</g>'}
+ if(D[pr][4]){const s=back?-1:1;bod+=`<g transform="scale(${s} 1)">`+[0,1,2].map(i=>slash(-104+i*7,372+i*22,24,72)).join('')+[0,1,2].map(i=>slash(50+i*4,104+i*17,30,46)).join('')+'</g>'}
  // knees, shoulders, elbows
  let hw=back?pan('M22 626 C40 634 60 634 72 626 L78 700 C60 712 34 712 16 700Z','#141317')+ribs(20,76,640,9,6,4)+`<path d="M46 716 L42 846" stroke="#000" stroke-width="3"/><path d="M46 716 L42 846" stroke="#bbb" stroke-width="1.2" stroke-dasharray="2 2"/>`
   :pan('M22 626 C38 618 62 618 74 628 C78 650 74 690 64 704 C50 712 34 710 26 700 C18 680 18 650 22 626Z',H)+`<path d="M32 640 C44 634 58 634 66 642 M30 690 C44 700 56 698 62 690" stroke="#fff" stroke-opacity=".35" fill="none" stroke-width="1.5"/>`+`<ellipse cx="66" cy="664" rx="13" ry="25" fill="${A}" stroke="#000" stroke-width="1.6"/><ellipse cx="64" cy="658" rx="6" ry="14" fill="#fff" opacity=".25"/>`;
