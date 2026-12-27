@@ -51,7 +51,7 @@ a{color:inherit}ol{padding-left:22px;margin:0}li{margin:0 0 10px;max-width:70ch}
 <div><h3>Not studied yet</h3><p>How these suits crease when seated on a bike, and the backs up close. Both matter before texturing.</p></div>
 </div></div></section>
 <section class="band plan"><div class="in"><h2>How it gets built</h2><ol>
-<li><b>Shape on Reborn.</b> One suit mesh, with shoulder caps, knee sliders and back hump as real raised parts. Stitching, holes and ribs are painted into the textures.</li>
+<li><b>Shape on Reborn.</b> One suit mesh, with shoulder caps and knee sliders as real raised parts. Stitching, holes and ribs are painted into the textures.</li>
 <li><b>Waifu fit from the same mesh.</b> Your bust-fit tool reshapes the chest. The bust is plain leather, so there is no artwork there to stretch.</li>
 <li><b>Four colour zones and five prints,</b> as above. One HUD drives both bodies, and new prints can be added later without a new mesh.</li>
 <li><b>Distance versions,</b> then a free fit check in Aurora: standing, walking, seated on a bike.</li>
@@ -119,7 +119,7 @@ function draw(id,back){
   +(back?pan('M142 262 C152 262 160 278 162 300 C154 306 146 304 140 296 C136 284 136 270 142 262Z',H):'')
   +pan('M159 402 L187 394 L191 410 L161 420Z','#141317');
  const col=f('M0 54 C14 58 24 56 30 50 L38 80 C24 94 10 98 0 98Z','#141317','stroke="#000"');
- if(back)top+=pan('M0 122 C26 122 34 150 30 190 C26 226 14 250 0 256 C-14 250 -26 226 -30 190 C-34 150 -26 122 0 122Z',H)+`<path d="M-14 140 C-20 170 -16 210 -6 236" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none"/><path d="M0 126V250" stroke="#000" stroke-opacity=".5"/>`+(d==1?'':ribs(-38,38,338,6,6,6))+'<path d="M0 376V428" stroke="#000" stroke-width="2"/>';
+ if(back)top+=`<path d="M0 126V250" stroke="#000" stroke-opacity=".5"/>`+(d==1?'':ribs(-38,38,338,6,6,6))+'<path d="M0 376V428" stroke="#000" stroke-width="2"/>';
  else top+='<path d="M0 92V404" stroke="#000" stroke-width="5"/><path d="M0 92V404" stroke="#a9a6ad" stroke-width="2.4" stroke-dasharray="1.6 1.6"/><path d="M-3 96h6l1 16h-8z" fill="#c9c6cd" stroke="#000"/>';
  const sh=`<g clip-path="url(#c${u})"><g filter="url(#b${u})">`+both('<path d="M98 96 C84 160 92 220 72 250 C50 290 52 320 96 380 C116 440 96 560 74 630 C92 720 66 800 56 856" stroke="#000" stroke-opacity=".62" stroke-width="22" fill="none"/><path d="M4 420 C14 520 20 620 16 720 L25 856" stroke="#000" stroke-opacity=".6" stroke-width="16" fill="none"/>'
   +(back?'<path d="M4 436 C40 452 70 446 92 424" stroke="#000" stroke-opacity=".45" stroke-width="12" fill="none"/><ellipse cx="46" cy="396" rx="24" ry="26" fill="#fff" opacity=".13"/><ellipse cx="46" cy="160" rx="18" ry="34" fill="#fff" opacity=".12"/>':'<path d="M8 236 C34 254 62 246 78 224" stroke="#000" stroke-opacity=".42" stroke-width="12" fill="none"/><ellipse cx="40" cy="176" rx="30" ry="36" fill="#fff" opacity=".1"/>')
